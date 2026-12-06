@@ -46,11 +46,57 @@ strs[i] consists of lowercase English letters.
  * @return {string[][]}
  */
 const groupAnagrams = (strs) => {
+  /**
+   * create a map or object to store key value pairs, where keys are the sorted version of each string
+   * and values are the strings that match the key
+   * loop over strs array to get each string
+   * sort the string
+   * if the sorted string exist in map/obj
+   * then add string to array
+   * else create new key value pair of curr string
+   * create array of arrays to contain all values
+   * return array
+   */
+  const anagrams = {};
 
+  for (let i = 0; i < strs.length; i++) {
+    const str = strs[i];
+    const sortedStr = sortStr(str);
+    if (Object.hasOwn(anagrams, sortedStr)) { // use Object.hasOwn instead of in to avoid prototype method collisions
+      anagrams[sortedStr].push(str); // reminder to use bracket notations for variables dot notation uses literals
+    } else {
+      anagrams[sortedStr] = [str]
+    }
+  }
 
+  const res = Object.values(anagrams);
+  return res;
+};
+
+function sortStr(str) {
+  // create a 26-slotted array filled with 0s
+  // count each character's frequency
+  // rebuild the string in alphabetical order
+  const counts = new Array(26).fill(0);
+
+  for (let i = 0; i < str.length; i++) {
+    const idx = str.charCodeAt(i) - 97; // in ASCII characters 'a' is 97, 'b' is 98
+    counts[idx]++;
+  }
+
+  let sorted = "";
+  for (let i = 0; i < 26; i++) {
+    if (counts[i] > 0) {
+      const char = String.fromCharCode(i + 97);
+      sorted += char.repeat(counts[i]);
+    }
+  }
+
+  return sorted;
 }
 
-function validAnagram (s, t) {
+
+function validAnagram(s, t) {
   if (s.length !== t.length) return false;
 
   const count = {};
@@ -61,9 +107,9 @@ function validAnagram (s, t) {
     count[char]--;
   }
   return true;
-};
+}
 
 const strs = ["eat", "tea", "tan", "ate", "nat", "bat"];
 
 console.log(groupAnagrams(strs));
-
+console.log(sortStr(strs[0]));
