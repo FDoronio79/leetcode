@@ -45,6 +45,9 @@ strs[i] consists of lowercase English letters.
  * @param {string[]} strs
  * @return {string[][]}
  */
+
+// Time & Space complexity of O(n x k).
+// Sorting each word costs k log k. Since the alphabet is fixed at 26 letters, I count instead, which is O(k) per word, so O(n × k) overall.
 const groupAnagrams = (strs) => {
   /**
    * create a map or object to store key value pairs, where keys are the sorted version of each string
@@ -62,10 +65,11 @@ const groupAnagrams = (strs) => {
   for (let i = 0; i < strs.length; i++) {
     const str = strs[i];
     const sortedStr = sortStr(str);
-    if (Object.hasOwn(anagrams, sortedStr)) { // use Object.hasOwn instead of in to avoid prototype method collisions
+    if (Object.hasOwn(anagrams, sortedStr)) {
+      // use Object.hasOwn instead of in to avoid prototype method collisions
       anagrams[sortedStr].push(str); // reminder to use bracket notations for variables dot notation uses literals
     } else {
-      anagrams[sortedStr] = [str]
+      anagrams[sortedStr] = [str];
     }
   }
 
@@ -94,7 +98,6 @@ function sortStr(str) {
 
   return sorted;
 }
-
 
 function validAnagram(s, t) {
   if (s.length !== t.length) return false;
