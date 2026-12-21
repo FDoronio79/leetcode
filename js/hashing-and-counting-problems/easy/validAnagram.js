@@ -64,6 +64,8 @@ const isAnagram = (s, t) => {
   return true;
 };
 
+const reduceAnagram = (s, t) => {};
+
 const s = "aaaabbbbeeeccooosdddd";
 const t = "abb";
 

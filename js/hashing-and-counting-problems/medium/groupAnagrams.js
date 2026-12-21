@@ -116,3 +116,15 @@ const strs = ["eat", "tea", "tan", "ate", "nat", "bat"];
 
 console.log(groupAnagrams(strs));
 console.log(sortStr(strs[0]));
+
+const test = ["a", "to", "be", "cat", "I", "dog"];
+
+const groupByLength = (arr) => {
+  return arr.reduce((acc, word) => {
+    const len = word.length;
+    (acc[len] ??= []).push(word)
+    return acc;
+  }, {});
+};
+
+console.log(groupByLength(test));
